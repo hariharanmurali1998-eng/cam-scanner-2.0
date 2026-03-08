@@ -1,9 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+// import {  } from '@angular/router';
 
+import { ToastrModule } from 'ngx-toastr';
+import { Camera } from './camera/camera';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [Camera,ToastrModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

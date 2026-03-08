@@ -1,0 +1,97 @@
+<div class="scanner-container">
+
+  <h2 class="title">Web Cam Scanner</h2>
+
+  <div class="camera-controls">
+    <button class="btn btn-primary btn-sm" (click)="openCamera()">Open Camera</button>
+    <button class="btn btn-danger btn-sm" style="margin-left: 5px;" (click)="closeCamera()">Close Camera</button>
+  </div>
+
+  <div class="scanner-layout">
+
+    <!-- LEFT : CAMERA / PREVIEW -->
+    <div class="preview-section">
+
+      @if (camOpened) {
+        <video #video class="preview-box"></video>
+
+        <button class="btn btn-primary btn-sm mt-2"
+                (click)="captureImage()">
+          Capture
+        </button>
+      }
+
+      @if (gotPreview) {
+        <div class="preview-container">
+          <img [src]="preview" class="preview-box">
+
+          @if (isScanning) {
+            <div class="scan-line"></div>
+          }
+        </div>
+      }
+
+      <label class="btn btn-primary mt-2">
+        📁 Upload Image
+        <input type="file" hidden (change)="onFileSelected($event)" accept="image/*">
+      </label>
+
+    </div>
+
+
+    <!-- CENTER : ACTION BUTTONS -->
+    <div class="action-section">
+
+      @if (gotPreview) {
+
+        <button class="btn btn-primary btn-sm"
+                (click)="scan()">
+          Scan
+        </button>
+
+        <button class="btn btn-danger btn-sm"
+                (click)="reset()">
+          Clear
+        </button>
+
+      }
+
+      @if (uploadedToDrive) {
+        <button class="btn btn-info btn-sm"
+                (click)="upload()">
+          Upload
+        </button>
+      }
+
+    </div>
+
+
+    <!-- RIGHT : TEXT OUTPUT -->
+    <div class="text-section">
+
+      @if (gotText) {
+
+        <h3>Extracted Text</h3>
+
+        <textarea rows="12"
+                  class="text-output">{{ extractedText }}
+        </textarea>
+
+      }
+
+    </div>
+
+  </div>
+
+</div>
+@if (isUploading) {
+  <div class="upload-overlay">
+    <div class="upload-loader">
+
+      <div class="upload-spinner"></div>
+
+      <p>Uploading document...</p>
+
+    </div>
+  </div>
+}
