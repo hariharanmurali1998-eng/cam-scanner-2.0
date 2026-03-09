@@ -151,7 +151,7 @@ openCamera() {
     formData.append("image", this.selectedFile);
     this.isScanning = true;
     this.extractedText = '';
-   this.http.post<any>("http://localhost:3000/scan", formData)
+   this.http.post<any>("https://cam-scan-backend.onrender.com/scan", formData)
     .subscribe({
       next: res => {
         this.extractedText = res.extractedText;
@@ -175,7 +175,7 @@ openCamera() {
     }
     this.isUploading = true;
     
-    this.http.post<any>("http://localhost:3000/upload-drive", obj)
+    this.http.post<any>("https://cam-scan-backend.onrender.com/upload-drive", obj)
       .subscribe((res: any) => {
         if (res.status == 200) {
           this.toastr.success(res.reason)
